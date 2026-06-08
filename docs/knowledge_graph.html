@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 550px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Evening Study", "label": "Evening Study", "shape": "dot", "size": 30, "title": "Concept: Evening Study"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Notifications", "label": "Notifications", "shape": "dot", "size": 27, "title": "Concept: Notifications"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Attendance", "label": "Attendance", "shape": "dot", "size": 24, "title": "Concept: Attendance"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Registration", "label": "Registration", "shape": "dot", "size": 24, "title": "Concept: Registration"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Payments", "label": "Payments", "shape": "dot", "size": 30, "title": "Concept: Payments"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Calendar", "label": "Calendar", "shape": "dot", "size": 21, "title": "Concept: Calendar"}, {"color": "#6366F1", "font": {"color": "#1E293B"}, "id": "Staff Setup", "label": "Staff Setup", "shape": "dot", "size": 27, "title": "Concept: Staff Setup"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "1-access-setup-2026-02-23.pdf", "label": "1-access-setup-2026-02-23.pdf", "shape": "dot", "size": 27, "title": "Document: 1-access-setup-2026-02-23.pdf\nTopic: Access \u0026 Setup\nDate: 2026-02-23\nStatus: Active"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "2-create-sessions-add-students-2026-02-23.pdf", "label": "2-create-sessions-add-students-2026-02-23.pdf", "shape": "dot", "size": 27, "title": "Document: 2-create-sessions-add-students-2026-02-23.pdf\nTopic: Create Sessions \u0026 Add Students\nDate: 2026-02-23\nStatus: Active"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "calendar-manage-2025-08-07.pdf", "label": "calendar-manage-2025-08-07.pdf", "shape": "dot", "size": 18, "title": "Document: calendar-manage-2025-08-07.pdf\nTopic: Calendar Management\nDate: 2025-08-07\nStatus: Active"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "how-to-send-a-notification-2026-02-18.pdf", "label": "how-to-send-a-notification-2026-02-18.pdf", "shape": "dot", "size": 40, "title": "Document: how-to-send-a-notification-2026-02-18.pdf\nTopic: Notifications\nDate: 2026-02-18\nStatus: Active\n(\u2605 Most Connected Hub)"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "marking-attendance-sending-notifications-2026-02-23.pdf", "label": "marking-attendance-sending-notifications-2026-02-23.pdf", "shape": "dot", "size": 27, "title": "Document: marking-attendance-sending-notifications-2026-02-23.pdf\nTopic: Marking Attendance \u0026 Sending Notifications\nDate: 2026-02-23\nStatus: Active"}, {"color": "#EF4444", "font": {"color": "#1E293B"}, "id": "notification-categories-2024-07-27.pdf", "label": "notification-categories-2024-07-27.pdf", "shape": "dot", "size": 24, "title": "Document: notification-categories-2024-07-27.pdf\nTopic: Notifications\nDate: 2024-07-10\nStatus: Superseded"}, {"color": "#10B981", "font": {"color": "#1E293B"}, "id": "staff-first-time-setup-2026-02-18.pdf", "label": "staff-first-time-setup-2026-02-18.pdf", "shape": "dot", "size": 40, "title": "Document: staff-first-time-setup-2026-02-18.pdf\nTopic: Access \u0026 Setup\nDate: 2026-02-18\nStatus: Active\n(\u2605 Most Connected Hub)"}]);
+                  edges = new vis.DataSet([{"color": "#94A3B8", "from": "Evening Study", "title": "Mentions concept \u0027Evening Study\u0027", "to": "1-access-setup-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Evening Study", "title": "Mentions concept \u0027Evening Study\u0027", "to": "2-create-sessions-add-students-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Evening Study", "title": "Mentions concept \u0027Evening Study\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Evening Study", "title": "Mentions concept \u0027Evening Study\u0027", "to": "marking-attendance-sending-notifications-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Evening Study", "title": "Mentions concept \u0027Evening Study\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Notifications", "title": "Mentions concept \u0027Notifications\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Notifications", "title": "Mentions concept \u0027Notifications\u0027", "to": "marking-attendance-sending-notifications-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Notifications", "title": "Mentions concept \u0027Notifications\u0027", "to": "notification-categories-2024-07-27.pdf"}, {"color": "#94A3B8", "from": "Notifications", "title": "Mentions concept \u0027Notifications\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Attendance", "title": "Mentions concept \u0027Attendance\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Attendance", "title": "Mentions concept \u0027Attendance\u0027", "to": "marking-attendance-sending-notifications-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Attendance", "title": "Mentions concept \u0027Attendance\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Registration", "title": "Mentions concept \u0027Registration\u0027", "to": "2-create-sessions-add-students-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Registration", "title": "Mentions concept \u0027Registration\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Registration", "title": "Mentions concept \u0027Registration\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Payments", "title": "Mentions concept \u0027Payments\u0027", "to": "1-access-setup-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Payments", "title": "Mentions concept \u0027Payments\u0027", "to": "2-create-sessions-add-students-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Payments", "title": "Mentions concept \u0027Payments\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Payments", "title": "Mentions concept \u0027Payments\u0027", "to": "notification-categories-2024-07-27.pdf"}, {"color": "#94A3B8", "from": "Payments", "title": "Mentions concept \u0027Payments\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Calendar", "title": "Mentions concept \u0027Calendar\u0027", "to": "calendar-manage-2025-08-07.pdf"}, {"color": "#94A3B8", "from": "Calendar", "title": "Mentions concept \u0027Calendar\u0027", "to": "how-to-send-a-notification-2026-02-18.pdf"}, {"color": "#94A3B8", "from": "Staff Setup", "title": "Mentions concept \u0027Staff Setup\u0027", "to": "1-access-setup-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Staff Setup", "title": "Mentions concept \u0027Staff Setup\u0027", "to": "2-create-sessions-add-students-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Staff Setup", "title": "Mentions concept \u0027Staff Setup\u0027", "to": "marking-attendance-sending-notifications-2026-02-23.pdf"}, {"color": "#94A3B8", "from": "Staff Setup", "title": "Mentions concept \u0027Staff Setup\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#CBD5E1", "from": "1-access-setup-2026-02-23.pdf", "title": "Both share topic \u0027Access \u0026 Setup\u0027", "to": "staff-first-time-setup-2026-02-18.pdf"}, {"color": "#CBD5E1", "from": "how-to-send-a-notification-2026-02-18.pdf", "title": "Both share topic \u0027Notifications\u0027", "to": "notification-categories-2024-07-27.pdf"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 12, "face": "PlusJakartaSans"}, "shadow": true}, "edges": {"color": {"inherit": false}, "smooth": {"type": "continuous"}}, "physics": {"barnesHut": {"gravitationalConstant": -12000, "centralGravity": 0.3, "springLength": 120, "springConstant": 0.04}, "minVelocity": 0.75}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
